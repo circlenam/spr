@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHP-SPR 교육 | 재능대학교 K-하이테크 플랫폼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e1a;
+    --bg2:       #0f1526;
+    --surface:   #141929;
+    --surface2:  #1a2035;
+    --border:    rgba(255,255,255,0.07);
+    --accent:    #00d4ff;
+    --accent2:   #7c3aed;
+    --accent3:   #10b981;
+    --gold:      #f59e0b;
+    --text:      #e2e8f0;
+    --text2:     #94a3b8;
+    --text3:     #64748b;
+    --red:       #ef4444;
+    --radius:    14px;
+    --glow:      0 0 40px rgba(0,212,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── 배경 효과 ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,212,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 90%, rgba(124,58,237,0.07) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── 네브바 ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo .badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .nav-logo .title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color .2s;
+    letter-spacing: -0.01em;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff !important;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── 히어로 ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-content { max-width: 700px; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding: 6px 14px;
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 100px;
+    background: rgba(0,212,255,0.06);
+  }
+  .hero-eyebrow .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 .hl {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 600px;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+  }
+  .tag {
+    font-size: 11.5px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .tag-blue  { border-color: rgba(0,212,255,0.3);  color: var(--accent);  background: rgba(0,212,255,0.06); }
+  .tag-purple{ border-color: rgba(124,58,237,0.35); color: #a78bfa;        background: rgba(124,58,237,0.08); }
+  .tag-green { border-color: rgba(16,185,129,0.3);  color: var(--accent3); background: rgba(16,185,129,0.06); }
+  .tag-gold  { border-color: rgba(245,158,11,0.3);  color: var(--gold);    background: rgba(245,158,11,0.06); }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 24px rgba(0,212,255,0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,212,255,0.35);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    background: var(--surface);
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(0,212,255,0.4);
+    background: var(--surface2);
+  }
+
+  /* ── SPR 원리 시각화 ── */
+  .hero-visual {
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 420px;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 1100px) { .hero-visual { display: none; } }
+
+  /* ── 섹션 공통 ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .6rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: #fff;
+    margin-bottom: .8rem;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    color: var(--text2);
+    max-width: 620px;
+    line-height: 1.8;
+    font-size: .95rem;
+  }
+
+  /* ── SPR 원리 섹션 ── */
+  .principle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) { .principle-grid { grid-template-columns: 1fr; } }
+
+  /* SVG 센서칩 다이어그램 */
+  .spr-diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--glow);
+  }
+
+  .principle-points {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .principle-point {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .pp-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .pp-icon.blue   { background: rgba(0,212,255,0.12);  }
+  .pp-icon.purple { background: rgba(124,58,237,0.15); }
+  .pp-icon.green  { background: rgba(16,185,129,0.12); }
+  .pp-icon.gold   { background: rgba(245,158,11,0.12); }
+
+  .pp-text h4 { font-size: .9rem; font-weight: 700; color: #fff; margin-bottom: .2rem; }
+  .pp-text p  { font-size: .82rem; color: var(--text2); line-height: 1.6; }
+
+  /* ── 커리큘럼 ── */
+  .curriculum-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 2rem 0 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .ctab {
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text2);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .ctab.active, .ctab:hover {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1.2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: border-color .2s, background .2s;
+  }
+  .course-card:hover {
+    border-color: rgba(0,212,255,0.25);
+    background: var(--surface2);
+  }
+
+  .course-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .course-num.green  { background: linear-gradient(135deg, var(--accent3), #059669); }
+  .course-num.purple { background: linear-gradient(135deg, var(--accent2), #5b21b6); }
+  .course-num.gold   { background: linear-gradient(135deg, var(--gold), #d97706); }
+
+  .course-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: .3rem;
+  }
+  .course-info p {
+    font-size: .83rem;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: .7rem;
+  }
+
+  .course-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .course-meta {
+    text-align: right;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  .meta-label {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .meta-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* ── 주차별 상세 ── */
+  .week-timeline {
+    position: relative;
+    margin-top: 2.5rem;
+  }
+  .week-timeline::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .week-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .week-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .week-dot.g2 { border-color: var(--accent3); color: var(--accent3); }
+  .week-dot.g3 { border-color: var(--gold);    color: var(--gold); }
+  .week-dot.g4 { border-color: #a78bfa;        color: #a78bfa; }
+  .week-dot.g5 { border-color: var(--red);     color: var(--red); }
+
+  .week-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+    flex: 1;
+    transition: border-color .2s;
+  }
+  .week-body:hover { border-color: rgba(0,212,255,0.2); }
+
+  .week-body h4 { font-size: .95rem; font-weight: 700; color: #fff; margin-bottom: .5rem; }
+  .week-body p  { font-size: .82rem; color: var(--text2); line-height: 1.65; }
+
+  .week-list {
+    list-style: none;
+    margin-top: .6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .week-list li {
+    font-size: .82rem;
+    color: var(--text2);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .week-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── 비교표 ── */
+  .compare-wrapper {
+    margin-top: 2.5rem;
+    overflow-x: auto;
+  }
+
+  table.compare {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .85rem;
+  }
+  table.compare th {
+    background: var(--surface2);
+    padding: 1rem 1.2rem;
+    text-align: left;
+    font-size: .8rem;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--text2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  table.compare th:first-child { border-left: 1px solid var(--border); border-radius: 10px 0 0 0; }
+  table.compare th:last-child  { border-right: 1px solid var(--border); border-radius: 0 10px 0 0; }
+
+  table.compare td {
+    padding: .9rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    font-size: .83rem;
+    background: var(--surface);
+    transition: background .15s;
+  }
+  table.compare tr:hover td { background: var(--surface2); }
+
+  table.compare td:first-child { font-weight: 600; color: var(--text); border-left: 1px solid var(--border); }
+  table.compare td:last-child  { border-right: 1px solid var(--border); }
+  table.compare tr:last-child td:first-child { border-radius: 0 0 0 10px; }
+  table.compare tr:last-child td:last-child  { border-radius: 0 0 10px 0; }
+
+  .td-blue   { color: var(--accent)  !important; font-weight: 600 !important; }
+  .td-green  { color: var(--accent3) !important; font-weight: 600 !important; }
+  .td-gold   { color: var(--gold)    !important; font-weight: 600 !important; }
+  .td-purple { color: #a78bfa        !important; font-weight: 600 !important; }
+
+  /* ── 실습 장비 ── */
+  .equip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+
+  .equip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .equip-card:hover {
+    border-color: rgba(0,212,255,0.25);
+    transform: translateY(-3px);
+  }
+
+  .equip-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .equip-card h4 { font-size: .9rem; font-weight: 700; color: #fff; margin-bottom: .3rem; }
+  .equip-card p  { font-size: .78rem; color: var(--text2); line-height: 1.6; }
+
+  /* ── 규정 연계 ── */
+  .reg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+
+  .reg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    border-left: 3px solid var(--accent);
+    transition: background .2s;
+  }
+  .reg-card:hover { background: var(--surface2); }
+  .reg-card.purple { border-left-color: var(--accent2); }
+  .reg-card.green  { border-left-color: var(--accent3); }
+  .reg-card.gold   { border-left-color: var(--gold); }
+
+  .reg-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: .5rem;
+  }
+  .reg-card.purple .reg-code { color: #a78bfa; }
+  .reg-card.green  .reg-code { color: var(--accent3); }
+  .reg-card.gold   .reg-code { color: var(--gold); }
+
+  .reg-card h4 { font-size: .92rem; font-weight: 700; color: #fff; margin-bottom: .4rem; }
+  .reg-card p  { font-size: .8rem; color: var(--text2); line-height: 1.65; }
+
+  /* ── 수강 대상 ── */
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 600px) { .target-grid { grid-template-columns: 1fr; } }
+
+  .target-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    text-align: center;
+    transition: border-color .2s, transform .2s;
+  }
+  .target-card:hover {
+    border-color: rgba(0,212,255,0.25);
+    transform: translateY(-3px);
+  }
+  .target-card .emoji { font-size: 2rem; margin-bottom: .8rem; display: block; }
+  .target-card h4 { font-size: .92rem; font-weight: 700; color: #fff; margin-bottom: .4rem; }
+  .target-card p  { font-size: .78rem; color: var(--text2); line-height: 1.6; }
+
+  /* ── 신청 CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--surface2) 0%, rgba(124,58,237,0.15) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3.5rem 2.5rem;
+    text-align: center;
+    margin: 4rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+  }
+  .cta-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: #fff;
+    margin-bottom: .8rem;
+  }
+  .cta-section p {
+    color: var(--text2);
+    font-size: .95rem;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  /* ── 푸터 ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+  footer .f-left { }
+  footer .f-logo {
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: .3rem;
+  }
+  footer .f-sub {
+    font-size: .78rem;
+    color: var(--text3);
+  }
+  footer .f-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  footer .f-links a {
+    font-size: .8rem;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  footer .f-links a:hover { color: var(--accent); }
+
+  /* ── Google Form 임베드 ── */
+  .form-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--glow);
+    margin-top: .5rem;
+  }
+  .form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .9rem 1.4rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+  .form-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .form-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    color: var(--text3);
+    text-decoration: none;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    transition: color .2s, border-color .2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .form-open-btn:hover {
+    color: var(--accent);
+    border-color: rgba(0,212,255,0.35);
+  }
+
+  /* ── 구분선 ── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 2rem;
+  }
+
+  /* ── 센서그램 애니메이션 ── */
+  @keyframes sensorgram {
+    0%   { stroke-dashoffset: 600; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  .sg-path {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: sensorgram 3s ease-out forwards;
+    animation-delay: 0.5s;
+  }
+
+  /* ── KU 배지 ── */
+  .ku-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+  .ku-badge .dot2 { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── 반응형 ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 1.5rem 4rem; }
+    section { padding: 3.5rem 1.5rem; }
+    .course-card { grid-template-columns: auto 1fr; }
+    .course-meta { display: none; }
+    .compare td, .compare th { padding: .7rem .8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── 네브바 ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="badge">KHP</span>
+    <span class="title">SPR 교육과정</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#principle">SPR 원리</a></li>
+    <li><a href="#basic">기초과정</a></li>
+    <li><a href="#advanced">응용과정</a></li>
+    <li><a href="#compare">SPR vs HPLC</a></li>
+    <li><a href="#apply" class="nav-cta">수강 신청</a></li>
+  </ul>
+</nav>
+
+<!-- ── 히어로 ── -->
+<div style="position:relative; z-index:1;">
+<section class="hero">
+  <div class="hero-content">
+    <div class="ku-badge">
+      <span class="dot2"></span>
+      재능대학교 K-하이테크 플랫폼
+    </div>
+
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Surface Plasmon Resonance Education
+    </div>
+
+    <h1>
+      단백질 상호작용을<br>
+      <span class="hl">실시간으로 분석</span>하는<br>
+      SPR 전문교육
+    </h1>
+
+    <p class="hero-sub">
+      IgG 정량분석 기초부터 CRP 동역학 분석, 식약처 기준 SEC-HPLC 비교 응용과정까지 —
+      바이오분석 현장에서 바로 활용 가능한 SPR 실무역량을 단계별로 습득합니다.
+    </p>
+
+    <div class="hero-tags">
+      <span class="tag tag-blue">IgG 정량분석</span>
+      <span class="tag tag-purple">CRP 동역학</span>
+      <span class="tag tag-green">항체-항원 친화도</span>
+      <span class="tag tag-gold">SEC-HPLC 비교</span>
+      <span class="tag tag-blue">식약처 시험법</span>
+      <span class="tag tag-purple">ka / kd / KD</span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#basic" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+        교육과정 보기
+      </a>
+      <a href="#apply" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        수강 신청
+      </a>
+    </div>
+  </div>
+
+  <!-- SPR 센서그램 SVG -->
+  <div class="hero-visual">
+    <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" width="420">
+      <defs>
+        <linearGradient id="gradBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#141929"/>
+          <stop offset="100%" style="stop-color:#1a2035"/>
+        </linearGradient>
+        <linearGradient id="gradAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#00d4ff"/>
+          <stop offset="100%" style="stop-color:#7c3aed"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- 배경 카드 -->
+      <rect x="10" y="10" width="400" height="320" rx="14" fill="url(#gradBg)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+      <!-- 타이틀 -->
+      <text x="30" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#00d4ff" letter-spacing="2">SENSORGRAM — IgG / anti-IgG</text>
+
+      <!-- 축 -->
+      <line x1="50" y1="240" x2="380" y2="240" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <line x1="50" y1="60"  x2="50"  y2="240" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+      <!-- Y축 레이블 -->
+      <text x="30" y="245" font-family="JetBrains Mono" font-size="9" fill="#64748b" text-anchor="middle">0</text>
+      <text x="30" y="185" font-family="JetBrains Mono" font-size="9" fill="#64748b" text-anchor="middle">500</text>
+      <text x="30" y="125" font-family="JetBrains Mono" font-size="9" fill="#64748b" text-anchor="middle">1000</text>
+      <text x="30" y="70"  font-family="JetBrains Mono" font-size="9" fill="#64748b" text-anchor="middle">1500</text>
+      <text x="20" y="155" font-family="JetBrains Mono" font-size="9" fill="#94a3b8" text-anchor="middle" transform="rotate(-90,20,155)">RU</text>
+
+      <!-- X축 구간 -->
+      <text x="80"  y="258" font-family="JetBrains Mono" font-size="9" fill="#64748b">0</text>
+      <text x="155" y="258" font-family="JetBrains Mono" font-size="9" fill="#64748b">120</text>
+      <text x="230" y="258" font-family="JetBrains Mono" font-size="9" fill="#64748b">240</text>
+      <text x="305" y="258" font-family="JetBrains Mono" font-size="9" fill="#64748b">360</text>
+      <text x="215" y="272" font-family="JetBrains Mono" font-size="9" fill="#94a3b8">Time (sec)</text>
+
+      <!-- 구간 표시 -->
+      <rect x="60"  y="62" width="100" height="176" fill="rgba(0,212,255,0.04)" rx="2"/>
+      <rect x="160" y="62" width="100" height="176" fill="rgba(16,185,129,0.04)" rx="2"/>
+      <rect x="260" y="62" width="100" height="176" fill="rgba(124,58,237,0.04)" rx="2"/>
+
+      <text x="110" y="79" font-family="JetBrains Mono" font-size="8" fill="#00d4ff" text-anchor="middle">Association</text>
+      <text x="210" y="79" font-family="JetBrains Mono" font-size="8" fill="#10b981" text-anchor="middle">Dissociation</text>
+      <text x="310" y="79" font-family="JetBrains Mono" font-size="8" fill="#a78bfa" text-anchor="middle">Regeneration</text>
+
+      <!-- 세로 구분선 -->
+      <line x1="160" y1="60" x2="160" y2="240" stroke="rgba(0,212,255,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="260" y1="60" x2="260" y2="240" stroke="rgba(16,185,129,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- 센서그램 곡선 (IgG 100nM) -->
+      <path class="sg-path"
+        d="M60,240 C75,238 90,220 110,165 C125,125 140,100 160,95
+           C175,95 195,115 215,148 C235,175 250,195 260,200
+           C275,205 290,230 310,238 C330,240 355,240 370,240"
+        fill="none"
+        stroke="url(#gradAccent)"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        filter="url(#glow)"/>
+
+      <!-- 센서그램 곡선 (IgG 10nM) -->
+      <path class="sg-path"
+        d="M60,240 C75,239 90,230 110,202 C125,180 140,165 160,162
+           C175,162 195,175 215,195 C235,210 250,222 260,225
+           C275,228 290,236 310,239 C330,240 355,240 370,240"
+        fill="none"
+        stroke="rgba(16,185,129,0.7)"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-dasharray="5,2"
+        filter="url(#glow)"/>
+
+      <!-- Req 화살표 -->
+      <line x1="155" y1="95" x2="155" y2="240" stroke="#00d4ff" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="142" y="172" font-family="JetBrains Mono" font-size="8" fill="#00d4ff" text-anchor="middle">Req</text>
+
+      <!-- 범례 -->
+      <rect x="270" y="280" width="10" height="3" rx="1" fill="url(#gradAccent)"/>
+      <text x="285" y="284" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">100 nM IgG</text>
+      <line x1="270" y1="296" x2="280" y2="296" stroke="rgba(16,185,129,0.7)" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <text x="285" y="299" font-family="JetBrains Mono" font-size="8" fill="#94a3b8">10 nM IgG</text>
+    </svg>
+  </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<!-- ── SPR 원리 ── -->
+<section id="principle">
+  <p class="section-eyebrow">Theory</p>
+  <h2 class="section-title">SPR의 측정 원리</h2>
+  <p class="section-desc">표면 플라즈몬 공명(Surface Plasmon Resonance)은 금 박막 표면에서 발생하는 광학 현상을 이용해 분자 상호작용을 라벨 없이 실시간으로 측정합니다.</p>
+
+  <div class="principle-grid">
+    <!-- SPR 구조 다이어그램 -->
+    <div class="spr-diagram">
+      <svg viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="prismG" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#1e40af;stop-opacity:.6"/>
+            <stop offset="100%" style="stop-color:#1e3a8a;stop-opacity:.4"/>
+          </linearGradient>
+          <linearGradient id="goldG" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#fbbf24"/>
+            <stop offset="100%" style="stop-color:#d97706"/>
+          </linearGradient>
+          <linearGradient id="bufferG" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#0369a1;stop-opacity:.15"/>
+            <stop offset="100%" style="stop-color:#0369a1;stop-opacity:.05"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 버퍼/샘플 영역 -->
+        <rect x="60" y="10" width="260" height="110" rx="6" fill="url(#bufferG)" stroke="rgba(3,105,161,0.3)" stroke-width="1"/>
+        <text x="190" y="28" font-family="Noto Sans KR" font-size="9" fill="#7dd3fc" text-anchor="middle">Sample Flow (IgG / CRP analyte)</text>
+
+        <!-- 리간드 (항체) -->
+        <g transform="translate(90,105)">
+          <rect x="-6" y="-18" width="12" height="18" rx="3" fill="#10b981" opacity=".7"/>
+          <text x="0" y="-22" font-family="JetBrains Mono" font-size="7" fill="#10b981" text-anchor="middle">Ligand</text>
+        </g>
+        <g transform="translate(140,105)">
+          <rect x="-6" y="-22" width="12" height="22" rx="3" fill="#10b981" opacity=".7"/>
+        </g>
+        <g transform="translate(190,105)">
+          <rect x="-6" y="-16" width="12" height="16" rx="3" fill="#10b981" opacity=".7"/>
+        </g>
+        <g transform="translate(240,105)">
+          <rect x="-6" y="-20" width="12" height="20" rx="3" fill="#10b981" opacity=".7"/>
+        </g>
+        <g transform="translate(290,105)">
+          <rect x="-6" y="-18" width="12" height="18" rx="3" fill="#10b981" opacity=".7"/>
+        </g>
+
+        <!-- 금 박막 -->
+        <rect x="60" y="118" width="260" height="12" rx="2" fill="url(#goldG)"/>
+        <text x="190" y="128" font-family="JetBrains Mono" font-size="8" fill="#1c1917" text-anchor="middle" font-weight="700">Gold Film (~50 nm)</text>
+
+        <!-- 프리즘 -->
+        <polygon points="60,130 320,130 320,240 60,240" fill="url(#prismG)" stroke="rgba(96,165,250,0.3)" stroke-width="1"/>
+        <text x="190" y="192" font-family="JetBrains Mono" font-size="10" fill="rgba(147,197,253,0.8)" text-anchor="middle">Glass Prism</text>
+
+        <!-- 입사광 -->
+        <line x1="30" y1="200" x2="120" y2="130" stroke="#fbbf24" stroke-width="1.5"/>
+        <polygon points="120,130 108,140 116,148" fill="#fbbf24"/>
+        <text x="25" y="210" font-family="JetBrains Mono" font-size="8" fill="#fbbf24">Incident</text>
+        <text x="25" y="220" font-family="JetBrains Mono" font-size="8" fill="#fbbf24">Light</text>
+
+        <!-- 반사광 -->
+        <line x1="120" y1="130" x2="220" y2="195" stroke="rgba(251,191,36,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <polygon points="220,195 208,183 216,187" fill="rgba(251,191,36,0.4)"/>
+        <text x="225" y="200" font-family="JetBrains Mono" font-size="8" fill="rgba(251,191,36,0.5)">Reflected</text>
+        <text x="225" y="210" font-family="JetBrains Mono" font-size="8" fill="rgba(251,191,36,0.5)">(attenuated)</text>
+
+        <!-- Detector -->
+        <rect x="290" y="168" width="50" height="28" rx="5" fill="var(--surface2)" stroke="rgba(0,212,255,0.4)" stroke-width="1"/>
+        <text x="315" y="180" font-family="JetBrains Mono" font-size="7" fill="#00d4ff" text-anchor="middle">Detector</text>
+        <text x="315" y="190" font-family="JetBrains Mono" font-size="7" fill="#00d4ff" text-anchor="middle">SPR signal</text>
+
+        <!-- 에바네센트파 -->
+        <ellipse cx="190" cy="118" rx="120" ry="20" fill="none" stroke="rgba(0,212,255,0.3)" stroke-width="1" stroke-dasharray="5,4"/>
+        <text x="340" y="115" font-family="JetBrains Mono" font-size="7" fill="#00d4ff">Evanescent</text>
+        <text x="340" y="125" font-family="JetBrains Mono" font-size="7" fill="#00d4ff">wave</text>
+
+        <!-- 분석물 (결합 중) -->
+        <circle cx="115" cy="72" r="10" fill="rgba(124,58,237,0.5)" stroke="#7c3aed" stroke-width="1"/>
+        <text x="115" y="62" font-family="JetBrains Mono" font-size="7" fill="#a78bfa" text-anchor="middle">Analyte</text>
+        <circle cx="185" cy="65" r="10" fill="rgba(124,58,237,0.5)" stroke="#7c3aed" stroke-width="1"/>
+        <circle cx="255" cy="70" r="10" fill="rgba(124,58,237,0.5)" stroke="#7c3aed" stroke-width="1"/>
+
+        <!-- 레이블 -->
+        <text x="190" y="268" font-family="Noto Sans KR" font-size="8" fill="#64748b" text-anchor="middle">SPR 바이오센서 구조 모식도</text>
+      </svg>
+    </div>
+
+    <!-- 원리 설명 포인트 -->
+    <div class="principle-points reveal">
+      <div class="principle-point">
+        <div class="pp-icon blue">🔬</div>
+        <div class="pp-text">
+          <h4>라벨-프리(Label-free) 실시간 측정</h4>
+          <p>형광 또는 방사성 동위원소 표지 없이 분자 결합·해리를 실시간으로 모니터링합니다. 측정값인 RU(Resonance Unit)는 결합된 분자 질량에 비례합니다.</p>
+        </div>
+      </div>
+      <div class="principle-point">
+        <div class="pp-icon purple">⚡</div>
+        <div class="pp-text">
+          <h4>결합 속도상수 ka / kd 산출</h4>
+          <p>결합(association) 및 해리(dissociation) 곡선 피팅을 통해 ka, kd를 각각 구하고, KD = kd/ka 로 평형 해리 상수를 계산합니다.</p>
+        </div>
+      </div>
+      <div class="principle-point">
+        <div class="pp-icon green">📊</div>
+        <div class="pp-text">
+          <h4>정량분석: 표준곡선법 vs 동역학법</h4>
+          <p>Req(평형 RU)를 농도 함수로 피팅하여 IgG 정량이 가능합니다. 동역학 분석은 항체 기능성 평가에 ELISA 대비 우수한 정보를 제공합니다.</p>
+        </div>
+      </div>
+      <div class="principle-point">
+        <div class="pp-icon gold">🏥</div>
+        <div class="pp-text">
+          <h4>SEC-HPLC 대체/보완 시험법</h4>
+          <p>단백질 응집체 여부와 기능성(항원결합능)을 동시에 확인. 식약처 바이오의약품 품질관리 기준의 특성분석 데이터로 활용 가능합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── 기초과정 ── -->
+<section id="basic">
+  <p class="section-eyebrow">Basic Course</p>
+  <h2 class="section-title">기초과정 — IgG 정량 및 동역학 분석</h2>
+  <p class="section-desc">
+    SPR을 처음 접하는 학습자를 위한 입문 과정. IgG/anti-IgG 모델계를 통해 센서 설정부터 데이터 해석, 속도상수 산출까지 단계적으로 습득합니다.
+  </p>
+
+  <!-- 주차별 타임라인 -->
+  <div class="week-timeline reveal">
+
+    <div class="week-item">
+      <div class="week-dot">W1</div>
+      <div class="week-body">
+        <h4>SPR 개론 및 바이오센서 원리</h4>
+        <p>표면 플라즈몬 공명의 광학적 원리, 에바네센트파와 굴절률 변화, Biacore/OpenSPR 계열 장비 구성 이해</p>
+        <ul class="week-list">
+          <li>SPR 역사 및 산업 적용 현황 (항체의약품, IVD, 식품안전)</li>
+          <li>RU 단위 해석 및 신호 교정(Reference channel subtraction)</li>
+          <li>센서칩 종류: CM5, SA, NTA, CAP 비교</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-item">
+      <div class="week-dot g2">W2</div>
+      <div class="week-body">
+        <h4>센서칩 표면 기능화 및 리간드 고정</h4>
+        <p>아민 커플링(NHS/EDC), 캡처 방식(protein A/G) 차이 이해, IgG 리간드 고정 실습</p>
+        <ul class="week-list">
+          <li>Activation / Coupling / Blocking 3단계 실습</li>
+          <li>고정 수준(RU) 최적화: 저밀도 vs. 고밀도 리간드</li>
+          <li>표면 재생(Regeneration) 조건 스크리닝 (glycine pH 1.5–2.5)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-item">
+      <div class="week-dot">W3</div>
+      <div class="week-body">
+        <h4>IgG 정량분석 실습 — 표준곡선법</h4>
+        <p>농도 범위 설정, 직선성(linearity) 검증, LOD/LOQ 산출. ICH Q2(R1) 정량법 밸리데이션 개요 연계</p>
+        <ul class="week-list">
+          <li>IgG 표준물질 희석 계열 (0.1 – 200 nM) 제조</li>
+          <li>Req vs. [C] 피팅: 1:1 Langmuir 결합 등온선</li>
+          <li>회수율(Recovery), 정밀도(CV%) 산출</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-item">
+      <div class="week-dot g2">W4</div>
+      <div class="week-body">
+        <h4>동역학 분석 — ka, kd, KD 산출</h4>
+        <p>여러 농도 센서그램 동시 피팅(Global fitting), 1:1 Langmuir 모델 적용, 온도 의존성 실험</p>
+        <ul class="week-list">
+          <li>Association phase 피팅: dR/dt = ka·C·(Rmax–R) – kd·R</li>
+          <li>Dissociation phase 피팅 및 kd 정밀도 평가</li>
+          <li>KD 값을 ELISA EC50 와 비교 해석</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-item">
+      <div class="week-dot g3">W5</div>
+      <div class="week-body">
+        <h4>데이터 해석 및 보고서 작성</h4>
+        <p>Biacore Insight / Scrubber2 / TraceDrawer 소프트웨어 활용, 실험 보고서 작성 가이드</p>
+        <ul class="week-list">
+          <li>Chi² 적합도 평가 및 이상 곡선(Bulk effect, Non-specific binding) 원인 분석</li>
+          <li>사내 시험법 SOP 작성 템플릿</li>
+          <li>기초과정 최종 평가: IgG 분석 전 과정 독립 수행</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── 단백질 동역학 과정 ── -->
+<section id="kinetics">
+  <p class="section-eyebrow">Intermediate Course</p>
+  <h2 class="section-title">중급과정 — CRP 등 단백질 동적 분석</h2>
+  <p class="section-desc">
+    C-반응성 단백질(CRP), 인터루킨, 사이토카인 등 임상 바이오마커의 복잡계 결합 모델을 이해하고, 경쟁 분석 및 에피토프 매핑 실습을 진행합니다.
+  </p>
+
+  <div class="week-timeline reveal">
+
+    <div class="week-item">
+      <div class="week-dot">W1</div>
+      <div class="week-body">
+        <h4>CRP 구조와 결합 메커니즘</h4>
+        <p>CRP 5량체(pentameric) 구조, 칼슘 의존성 리간드 결합, 포스포콜린·C1q·FcγR 등 다중 파트너 인식</p>
+        <ul class="week-list">
+          <li>CRP 임상적 의의: 염증 마커, CVD 위험도, 패혈증 조기진단</li>
+          <li>모노클로날 vs. 폴리클로날 항-CRP 항체의 SPR 거동 비교</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-item">
+      <div class="week-dot g2">W2</div>
+      <div class="week-body">
+        <h4>복잡계 결합 모델 적용</h4>
+        <p>2-상태(Two-state) 모델, 이질성(Heterogeneous) 리간드 모델, 물질 이동 제한(Mass transport) 보정</p>
+        <ul class="week-list">
+          <li>잔차 분석으로 최적 모델 선택</li>
+          <li>ΔG, ΔH, ΔS 열역학 파라미터 산출 (온도 변화 실험)</li>
+          <li>CRP 오량체 vs. 단량체(mCRP) KD 비교</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-item">
+      <div class="week-dot g4">W3</div>
+      <div class="week-body">
+        <h4>경쟁 결합 분석 및 에피토프 매핑</h4>
+        <p>샌드위치 SPR, 경쟁 분석(Inhibition assay), 순차 주입(Sequential injection)으로 에피토프 중복 여부 판별</p>
+        <ul class="week-list">
+          <li>IgG 이중항체 에피토프 매핑 실습</li>
+          <li>소분자(MW &lt;500 Da) 결합 분석: 신호 향상 전략</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-item">
+      <div class="week-dot g2">W4</div>
+      <div class="week-body">
+        <h4>임상 시료 분석 — 매트릭스 효과 관리</h4>
+        <p>혈청/혈장 매트릭스 희석 최적화, 비특이 결합(NSB) 억제, 혈액 시료의 LoC 전처리 연계</p>
+        <ul class="week-list">
+          <li>스파이크-회수(Spike-recovery) 실험 설계</li>
+          <li>마이크로플루이딕 혈청 분리 칩과 SPR 연동 가능성 탐색</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-item">
+      <div class="week-dot g5">W5</div>
+      <div class="week-body">
+        <h4>동역학 데이터를 활용한 항체 순위결정(Ranking)</h4>
+        <p>리드 항체 선별 기준: KD, kd half-life, 결합 선택성 종합 평가. 항체의약품 개발 파이프라인 연계</p>
+        <ul class="week-list">
+          <li>ka–kd 산점도(Kinetic map)로 항체 클론 시각화</li>
+          <li>중급과정 최종 평가: CRP 분석 전 과정 독립 수행</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── 응용과정 ── -->
+<section id="advanced">
+  <p class="section-eyebrow">Advanced Course</p>
+  <h2 class="section-title">응용과정 — 식약처 시험법 연계 & SEC-HPLC 비교</h2>
+  <p class="section-desc">
+    바이오의약품 품질관리를 위한 식약처 기준의 특성분석 시험법을 학습하고, 기존 SEC-HPLC 대비 SPR 시험법의 상호보완적 활용 전략을 심화합니다.
+  </p>
+
+  <div class="course-card reveal">
+    <div class="course-num green">A1</div>
+    <div class="course-info">
+      <h3>바이오의약품 분석법 밸리데이션 — ICH Q2(R2) 기반</h3>
+      <p>특이성(Specificity), 직선성(Linearity), 범위(Range), 정확성(Accuracy), 정밀도(Precision), 검출한계·정량한계, 건고성(Robustness) 전 항목을 SPR 시험법에 적용 설계</p>
+      <div class="course-chips">
+        <span class="chip">ICH Q2(R2)</span>
+        <span class="chip">KFDA 가이드라인</span>
+        <span class="chip">항체의약품 특성분석</span>
+        <span class="chip">결합 선택성</span>
+      </div>
+    </div>
+    <div class="course-meta">
+      <span class="meta-label">DURATION</span>
+      <span class="meta-val">8h</span>
+      <span class="meta-label">FORMAT</span>
+      <span class="meta-val">강의+실습</span>
+    </div>
+  </div>
+
+  <div class="course-card reveal">
+    <div class="course-num purple">A2</div>
+    <div class="course-info">
+      <h3>SEC-HPLC vs. SPR 비교 시험법 설계</h3>
+      <p>크기배제 크로마토그래피(SEC)로는 응집체(aggregate) 분율을 파악하고, SPR로는 기능적 결합 활성을 측정. 두 데이터의 상관성 분석 및 복합 보고서 작성 전략</p>
+      <div class="course-chips">
+        <span class="chip">SEC-HPLC</span>
+        <span class="chip">응집체(HMW)</span>
+        <span class="chip">결합 활성(% active)</span>
+        <span class="chip">상관성 분석</span>
+      </div>
+    </div>
+    <div class="course-meta">
+      <span class="meta-label">DURATION</span>
+      <span class="meta-val">8h</span>
+      <span class="meta-label">FORMAT</span>
+      <span class="meta-val">강의+실습</span>
+    </div>
+  </div>
+
+  <div class="course-card reveal">
+    <div class="course-num gold">A3</div>
+    <div class="course-info">
+      <h3>IVD 및 임상진단 적용 — 규제 문서 작성</h3>
+      <p>체외진단의료기기(IVD) 성능평가 가이드라인(식약처 가이던스) 적용, 분석법 비교 근거 문서(Bridging study) 구조 이해</p>
+      <div class="course-chips">
+        <span class="chip">IVD 가이드라인</span>
+        <span class="chip">Bridging Study</span>
+        <span class="chip">성능 비교 프로토콜</span>
+        <span class="chip">KFDA 제출 문서</span>
+      </div>
+    </div>
+    <div class="course-meta">
+      <span class="meta-label">DURATION</span>
+      <span class="meta-val">6h</span>
+      <span class="meta-label">FORMAT</span>
+      <span class="meta-val">강의+토론</span>
+    </div>
+  </div>
+
+  <div class="course-card reveal">
+    <div class="course-num">A4</div>
+    <div class="course-info">
+      <h3>LoC 기반 시료 전처리와 SPR 연동 전망</h3>
+      <p>미세유체 랩온어칩으로 혈액 전처리 후 SPR 측정 연계 가능성. 현장진단(POCT) 방향 탐색 및 향후 연구 방향 논의</p>
+      <div class="course-chips">
+        <span class="chip">Lab-on-a-Chip</span>
+        <span class="chip">혈청분리</span>
+        <span class="chip">POCT</span>
+        <span class="chip">마이크로플루이딕스</span>
+      </div>
+    </div>
+    <div class="course-meta">
+      <span class="meta-label">DURATION</span>
+      <span class="meta-val">4h</span>
+      <span class="meta-label">FORMAT</span>
+      <span class="meta-val">세미나</span>
+    </div>
+  </div>
+
+</section>
+
+<hr class="section-divider">
+
+<!-- ── SEC-HPLC vs SPR 비교표 ── -->
+<section id="compare">
+  <p class="section-eyebrow">Method Comparison</p>
+  <h2 class="section-title">SEC-HPLC vs. SPR 시험법 비교</h2>
+  <p class="section-desc">바이오의약품 품질관리에서 두 분석법이 제공하는 정보를 비교하고, 상호보완적 적용 전략을 이해합니다.</p>
+
+  <div class="compare-wrapper reveal">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>비교 항목</th>
+          <th>SEC-HPLC</th>
+          <th>SPR</th>
+          <th>상호보완 전략</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>측정 정보</td>
+          <td>분자량 분포, 응집체(HMW/LMW) 분율</td>
+          <td class="td-blue">결합 친화도 (KD), 속도상수 (ka/kd)</td>
+          <td>구조(SEC) + 기능(SPR) 동시 평가</td>
+        </tr>
+        <tr>
+          <td>라벨 필요 여부</td>
+          <td>불필요 (UV 흡광)</td>
+          <td class="td-green">불필요 (굴절률 변화)</td>
+          <td>두 방법 모두 label-free</td>
+        </tr>
+        <tr>
+          <td>시료 상태</td>
+          <td>변성 없이 분리 가능</td>
+          <td class="td-blue">네이티브 상태 측정</td>
+          <td>동일 배치 시료 병행 분석</td>
+        </tr>
+        <tr>
+          <td>검출 한계</td>
+          <td>~1 µg/mL (UV 280nm)</td>
+          <td class="td-blue">~0.01 nM 수준 (리간드 친화도 의존)</td>
+          <td>저농도 시료 SPR 우선 적용</td>
+        </tr>
+        <tr>
+          <td>분석 시간</td>
+          <td>20–40 분/시료</td>
+          <td>~10 분/사이클 (재생 포함)</td>
+          <td>고처리량: SPR 멀티채널 활용</td>
+        </tr>
+        <tr>
+          <td>바이오의약품<br>적용 항목</td>
+          <td>응집체 시험, 크기 균질성</td>
+          <td class="td-purple">항원결합능(Potency), 에피토프 확인</td>
+          <td>식약처 특성분석 복합 제출</td>
+        </tr>
+        <tr>
+          <td>장비 비용</td>
+          <td>중간 (HPLC 시스템)</td>
+          <td class="td-gold">높음 (Biacore), 중간 (OpenSPR)</td>
+          <td>용도에 따른 비용-효율 선택</td>
+        </tr>
+        <tr>
+          <td>ICH 가이드라인</td>
+          <td>Q2(R2), Q6B</td>
+          <td class="td-blue">Q2(R2), Q5E (생물학적 동등성)</td>
+          <td>동일 밸리데이션 프레임워크</td>
+        </tr>
+        <tr>
+          <td>LoC 연동 가능성</td>
+          <td>제한적</td>
+          <td class="td-green">✔ 마이크로채널 SPR 개발 활발</td>
+          <td>POCT 방향 미래 기술</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── 실습 장비 ── -->
+<section id="equipment">
+  <p class="section-eyebrow">Equipment & Tools</p>
+  <h2 class="section-title">실습 환경 및 장비</h2>
+  <p class="section-desc">K-하이테크 플랫폼 실습실에서 산업 현장과 동일한 수준의 장비로 실습을 진행합니다.</p>
+
+  <div class="equip-grid">
+    <div class="equip-card reveal">
+      <div class="equip-icon" style="background:rgba(0,212,255,0.12);">🔭</div>
+      <h4>SPR 분석 시스템</h4>
+      <p>Biacore T200 / OpenSPR 계열. 4채널 동시 측정, 온도 제어(4–45°C), 자동 주입 기능</p>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-icon" style="background:rgba(16,185,129,0.12);">🧪</div>
+      <h4>CM5 센서칩 & 시약 키트</h4>
+      <p>NHS/EDC 아민 커플링 키트, Protein A 캡처 칩, 재생 완충액 세트 (glycine pH 1.5–2.5)</p>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-icon" style="background:rgba(124,58,237,0.12);">💻</div>
+      <h4>분석 소프트웨어</h4>
+      <p>Biacore Insight Evaluation, Scrubber2, TraceDrawer. 전 수강생 교육용 라이선스 제공</p>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-icon" style="background:rgba(245,158,11,0.12);">🧬</div>
+      <h4>HPLC 시스템 (SEC 비교)</h4>
+      <p>SEC-HPLC (Superdex 200 컬럼), UV 280nm 검출. SPR 비교 응용과정 전용 실습</p>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-icon" style="background:rgba(239,68,68,0.12);">🩸</div>
+      <h4>LoC 혈액 전처리 칩</h4>
+      <p>마이크로플루이딕 혈청 분리 칩 (자체 제작 PDMS). SPR 연동 가능성 실증 실습</p>
+    </div>
+    <div class="equip-card reveal">
+      <div class="equip-icon" style="background:rgba(0,212,255,0.08);">📐</div>
+      <h4>3D 프린팅 / 몰드 제작</h4>
+      <p>KHP 3D 프린팅 서비스와 연계. LoC 디바이스 프로토타입 제작 지원 (희망자 선택)</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── 규정 연계 ── -->
+<section id="regulation">
+  <p class="section-eyebrow">Regulatory Framework</p>
+  <h2 class="section-title">규정 및 가이드라인 연계</h2>
+  <p class="section-desc">모든 교육 과정은 국내외 규제 프레임워크와 명시적으로 연계되어 현장 적용 역량을 강화합니다.</p>
+
+  <div class="reg-grid">
+    <div class="reg-card reveal">
+      <div class="reg-code">ICH Q2(R2)</div>
+      <h4>분석법 밸리데이션</h4>
+      <p>특이성, 직선성, 정확성, 정밀도, LOD/LOQ, 건고성. SPR 시험법 설계에 직접 적용</p>
+    </div>
+    <div class="reg-card purple reveal">
+      <div class="reg-code">ICH Q5E</div>
+      <h4>생물학적 동등성 평가</h4>
+      <p>바이오시밀러 개발 시 항원결합능 비교 데이터 생성. SPR KD 값의 허용 기준 설정</p>
+    </div>
+    <div class="reg-card green reveal">
+      <div class="reg-code">KFDA 식약처 가이드</div>
+      <h4>바이오의약품 특성분석</h4>
+      <p>항체 의약품 품질 시험법, SEC-HPLC 대체 시험법 근거 제출 전략 및 문서 작성</p>
+    </div>
+    <div class="reg-card gold reveal">
+      <div class="reg-code">IVD Guidance</div>
+      <h4>체외진단의료기기 성능 평가</h4>
+      <p>진단 SPR 디바이스의 민감도·특이도 평가, 임상 시료 검증 프로토콜 설계</p>
+    </div>
+    <div class="reg-card purple reveal">
+      <div class="reg-code">ICH Q6B</div>
+      <h4>생물학적 제제 규격 설정</h4>
+      <p>단백질 의약품 구조·기능 특성분석 요구사항. SEC + SPR 조합 데이터 패키지 구성</p>
+    </div>
+    <div class="reg-card reveal">
+      <div class="reg-code">GLP / ISO 17025</div>
+      <h4>시험기관 인증 기준</h4>
+      <p>시험 결과의 신뢰성 보증. SOP 작성, 교정(calibration) 기록, 불확도 평가 실습</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── 수강 대상 ── -->
+<section id="target">
+  <p class="section-eyebrow">Who Should Attend</p>
+  <h2 class="section-title">수강 대상</h2>
+  <p class="section-desc">다양한 배경의 학습자가 각자의 목표에 맞는 과정을 선택할 수 있습니다.</p>
+
+  <div class="target-grid">
+    <div class="target-card reveal">
+      <span class="emoji">🎓</span>
+      <h4>바이오테크 전공 학생</h4>
+      <p>2–3학년 분석화학·바이오분석 심화 학습자. 기초→중급 순차 수료 권장</p>
+    </div>
+    <div class="target-card reveal">
+      <span class="emoji">🏭</span>
+      <h4>바이오·제약 기업 연구원</h4>
+      <p>항체의약품 QC/QA 담당자, SPR 분석법 도입 검토 중인 실무자</p>
+    </div>
+    <div class="target-card reveal">
+      <span class="emoji">🔬</span>
+      <h4>IVD 스타트업 구성원</h4>
+      <p>진단 바이오센서 개발팀. 응용+LoC 연동과정 집중 추천</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ── 수강 신청 ── -->
+<section id="apply">
+  <div class="cta-section reveal">
+    <h2>SPR 전문교육 수강 신청</h2>
+    <p>
+      K-하이테크 플랫폼(KHP) SPR 교육은 중소기업·스타트업 대상 무료 서비스로 제공됩니다.<br>
+      재능대학교 재학생 및 외부 기업 연구원 모두 신청 가능하며, 접수 후 1–2 영업일 내 담당자가 연락드립니다.
+    </p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd81kdOP_xEvw6zx1spXd8CZuEJ6TKH1tXiuf4f6UNAU0WdUg/viewform"
+         target="_blank" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        수강 신청서 작성
+      </a>
+      <a href="mailto:jhnam77@gmail.com" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        문의 이메일
+      </a>
+    </div>
+
+    <div style="margin-top:2.5rem; display:flex; gap:2.5rem; justify-content:center; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:2rem; font-weight:700; color:var(--accent);">무료</div>
+        <div style="font-size:.78rem; color:var(--text3); margin-top:.2rem;">중소기업·스타트업 대상</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:2rem; font-weight:700; color:var(--accent3);">10명</div>
+        <div style="font-size:.78rem; color:var(--text3); margin-top:.2rem;">과정별 정원</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:2rem; font-weight:700; color:#a78bfa;">3단계</div>
+        <div style="font-size:.78rem; color:var(--text3); margin-top:.2rem;">기초 → 중급 → 응용</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 푸터 ── -->
+<footer>
+  <div class="f-left">
+    <div class="f-logo">재능대학교 K-하이테크 플랫폼 · SPR 교육</div>
+    <div class="f-sub">AI-바이오분석특화연구소 | 바이오테크과 남정훈 교수 | jhnam77@gmail.com</div>
+  </div>
+  <ul class="f-links">
+    <li><a href="https://circlenam.github.io/hplc/" target="_blank">HPLC 교육</a></li>
+    <li><a href="https://circlenam.github.io/hplc-trainer/" target="_blank">HPLC Trainer</a></li>
+    <li><a href="https://github.com/circlenam" target="_blank">GitHub</a></li>
+  </ul>
+</footer>
+
+<script>
+// ── 스크롤 reveal ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── 탭 전환 (커리큘럼) ──
+document.querySelectorAll('.ctab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// ── 네브 하이라이트 ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+  });
+});
+</script>
+</body>
+</html>
